@@ -288,8 +288,8 @@ def cmd_status(_args: argparse.Namespace, settings: Settings) -> int:
 # ---------------------------------------------------------
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="calendar-db",
-        description="大学学年暦データの収集・セマンティックHTML変換・構造化抽出・名寄せ管理CLI",
+        prog="academical_cli",
+        description="大学学年暦データの収集・中間形式へ変換・構造化抽出・名寄せ管理CLI",
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="詳細ログを表示")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -301,7 +301,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # prepare
     p_prep = subparsers.add_parser(
-        "prepare", help="HTML/PDFをレビュー用の中間セマンティックHTMLへ変換"
+        "prepare", help="HTML/PDFをレビュー用の中間形式へ変換"
     )
     p_prep.add_argument("--manifest", type=str, default=None, help="対象リストCSVのパス")
     p_prep.add_argument("--year", type=int, default=None, help="特定年度のみ処理（例: 2026）")
@@ -310,18 +310,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_prep.add_argument(
         "--use-vlm",
         action="store_true",
-        help="単純表ページも含め全ページをVLMでセマンティックHTML清書する",
+        help="単純表ページも含め全ページをVLMで中間形式へ清書する",
     )
     p_prep.add_argument(
         "--overwrite",
         action="store_true",
-        help="review-status が reviewed の中間HTMLも強制上書きする",
+        help="review-status が reviewed の中間形式も強制上書きする",
     )
     p_prep.set_defaults(func=cmd_prepare)
 
     # extract
     p_ext = subparsers.add_parser(
-        "extract", help="中間HTML（または原本）から学年暦イベントを抽出してDB保存"
+        "extract", help="中間形式（または原本）から学年暦イベントを抽出してDB保存"
     )
     p_ext.add_argument("--manifest", type=str, default=None, help="対象リストCSVのパス")
     p_ext.add_argument("--year", type=int, default=None, help="特定年度のみ処理（例: 2026）")
